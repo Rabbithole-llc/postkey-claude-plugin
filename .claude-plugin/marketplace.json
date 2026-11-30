@@ -1,0 +1,12 @@
+{
+  "name": "postkey",
+  "owner": { "name": "Rabbithole LLC", "email": "support@postkey.pro" },
+  "metadata": { "description": "Postkey for Claude: Instagram DM automation, post scheduling, video editing and results." },
+  "plugins": [
+    {
+      "name": "postkey",
+      "source": "./",
+      "description": "Run Instagram DM automations, the DM inbox, post scheduling, video edits and results in Postkey."
+    }
+  ]
+}

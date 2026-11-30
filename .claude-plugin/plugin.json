@@ -1,0 +1,20 @@
+{
+  "name": "postkey",
+  "displayName": "Postkey",
+  "version": "1.0.0",
+  "description": "Run Instagram DM automations, the DM inbox, post scheduling, video edits and results in Postkey: comment-to-DM funnels, reply drafts, a week of posts, reel cuts and a weekly report.",
+  "author": {
+    "name": "Rabbithole LLC",
+    "email": "support@postkey.pro",
+    "url": "https://postkey.pro"
+  },
+  "homepage": "https://postkey.pro",
+  "repository": "https://github.com/Rabbithole-llc/postkey-claude-plugin",
+  "license": "MIT",
+  "keywords": ["instagram", "dm-automation", "comment-to-dm", "social-media", "scheduling", "video-editing", "analytics"],
+  "icon": "./logo.png",
+  "documentationUrl": "https://postkey.pro/docs/mcp",
+  "supportUrl": "https://postkey.pro/support",
+  "privacyPolicyUrl": "https://postkey.pro/privacy",
+  "termsOfServiceUrl": "https://postkey.pro/terms"
+}

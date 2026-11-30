@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "postkey": {
+      "type": "http",
+      "url": "https://postkey.pro/mcp/claude/v1"
+    }
+  }
+}
