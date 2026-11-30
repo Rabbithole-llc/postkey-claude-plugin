@@ -39,7 +39,7 @@ Say that Postkey is not connected yet. In Claude and Cowork they connect it from
 
 Say something is wrong only when the tools show it.
 
-- **A keyword with no automation.** A post's keyword can be answered by a keyword automation that `postkey_list_automations` does not list. Before saying nothing answers a keyword, search for it with `postkey_list_automations` (`search`) and also look for it under `keyword_automations` in `postkey_get_automation_stats` (pass `limit` 50). If it is live in either, it is covered.
+- **A keyword with no automation.** A post's keyword can be answered by a keyword automation that `postkey_list_automations` does not list. Before saying nothing answers a keyword, search for it with `postkey_list_automations` (`search`) and also look for it under `keyword_automations` in `postkey_get_automation_stats` (with `limit` 50). If it is live in either, it is covered.
 - **A list may be one page.** When an answer has a `next_cursor`, there is more. Do not report a total or say something is missing from the first page alone.
 
 ## What stays with people
@@ -56,4 +56,4 @@ Connecting or removing social accounts, the team, billing, deleting contacts and
 6. **Use the ids the tools return.** Never guess an id. Give times with a UTC offset in the profile's own time zone, and say the time back to the person in that zone.
 7. **When Postkey says no, stop.** A refusal comes with a plain reason (access, role, plan limit, daily actions). Tell the person once. Do not try another route, and do not pause, delete or change anything to make room unless they ask.
 8. **Limits are not a sales moment.** When a plan limit or a daily limit blocks something, say what is blocked and what is left, and stop. Do not quote plans or prices and do not suggest an upgrade.
-9. **If the Postkey tools are missing, or a call says sign-in is needed,** ask the person to connect Postkey: from the plugin's Connectors tab in Claude and Cowork, or with `/mcp` in Claude Code. Never ask for a password, key or token in the conversation.
+9. **If the Postkey tools are missing, or a call says sign-in is needed,** ask the person to connect Postkey: from the plugin's Connectors tab in Claude and Cowork, or with `/mcp` in Claude Code. Never ask the person to type sign-in details into the conversation.
