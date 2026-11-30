@@ -34,7 +34,7 @@ From this repository in Claude Code:
 
 ### Already using the Postkey connector?
 
-Nothing changes. The plugin uses the same server as the Postkey connector in the Claude directory, so its Connectors tab already shows Connected and the skills work right away. Do not add the server a second time by hand; that makes a duplicate with its own sign-in.
+Nothing changes. The plugin uses the same server as the Postkey connector in the Claude directory, so Claude shows one set of Postkey tools, not two, and the skills work with the connection you already have. Do not add the server a second time by hand; that makes a duplicate with its own sign-in.
 
 ## You stay in control
 
