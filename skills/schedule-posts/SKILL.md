@@ -12,7 +12,7 @@ Keep messages to the person plain and short. No tool names or ids in what you wr
 ## Steps
 
 1. From `postkey_get_started`, note the time zone, today's local date, the connected accounts and any that need reconnecting, the posts-per-week limit if the plan has one, and `publish_policy`.
-2. Find the media: `postkey_list_library` (filter by `kind`, `search`, or `backlog` for files marked to post). If the file is not in the Library, call `postkey_request_file` and give the person the link to add it from their phone or computer; the link works for 2 hours. Wait until they say it is there.
+2. Find the media: `postkey_list_library` (filter by `kind`, `search`, or `backlog` for files marked to post). If the file is not in the Library, call `postkey_request_file` and show the person the page it returns, where they add the file themselves; the page works for 2 hours. Wait until they say the file is there.
 3. Settle what is missing, in one message: which accounts, and when. If they said "this week" or "daily", propose the days and times yourself and let them change them.
 4. Show the plan as a short table before creating anything: day and time (their time zone), accounts, the first line of the caption, the file. For a single post they described in full, skip the table.
 5. After they agree, draft each post with `postkey_create_post`. Apply later changes with `postkey_update_post`.
@@ -20,7 +20,7 @@ Keep messages to the person plain and short. No tool names or ids in what you wr
    - `caption`: see Writing the caption.
    - `social_account_ids` and `library_item_ids` from the tools.
    - `title`: a short internal name the team sees; it is never published.
-   - `keyword` and `link_url` when the post asks people to comment a word for a DM. The DM itself is sent by a live automation with the same keyword; check for one with `postkey_list_automations` (`search`) and under `keyword_automations` in `postkey_get_automation_stats` (with `limit` 50), and only if neither has it live, say so and offer to set one up before this post goes out.
+   - `keyword` and `link_url` when the post asks people to comment a word for a DM. The DM itself is sent by a live automation with the same keyword; check for one with `postkey_list_automations` (`search`) and under `keyword_automations` in `postkey_get_automation_stats` (with `limit` 50), and only if neither has it live, say so and offer to build that automation before this post goes out.
    - `youtube_title` and `visibility` for YouTube; `instagram_trial_reel` only when the person asks for a trial reel.
 6. For each post, call `postkey_preview_action` for `postkey_schedule_post` with `when` set to at (and `at` as ISO 8601 with the profile's UTC offset), queue (the next free slot of their posting schedule) or now. Check `understood_as` is the time you meant and read any `issues`: fix them or tell the person. Use queue only when the profile has posting times; without them it is refused, and a person sets them in Postkey, so offer set times instead.
 7. After a clear yes to the plan, call `postkey_schedule_post` for each with its `preview_id`.
@@ -65,4 +65,4 @@ Keep messages to the person plain and short. No tool names or ids in what you wr
 6. **Use the ids the tools return.** Never guess an id. Give times with a UTC offset in the profile's own time zone, and say the time back to the person in that zone.
 7. **When Postkey says no, stop.** A refusal comes with a plain reason (access, role, plan limit, daily actions). Tell the person once. Do not try another route, and do not pause, delete or change anything to make room unless they ask.
 8. **Limits are not a sales moment.** When a plan limit or a daily limit blocks something, say what is blocked and what is left, and stop. Do not quote plans or prices and do not suggest an upgrade.
-9. **If the Postkey tools are missing, or a call says sign-in is needed,** ask the person to connect Postkey: from the plugin's Connectors tab in Claude and Cowork, or with `/mcp` in Claude Code. Never ask the person to type sign-in details into the conversation.
+9. **If the Postkey tools are missing, or a call says sign-in is needed,** ask the person to connect Postkey from the connectors list in their Claude app. Never ask the person to type sign-in details into the conversation.

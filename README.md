@@ -19,38 +19,31 @@ Postkey is Instagram DM automation, social post scheduling, a video editor and a
 - For the DM skills, an Instagram professional account connected in Postkey.
 - For the video skill, footage you have added in Postkey's editor.
 
-## Install
+## Getting it
 
-1. Add the plugin from the Claude directory: **Customize**, then **Plugins**, on claude.ai and in the desktop app, or `/plugin` in Claude Code.
-2. Connect **Postkey**. On claude.ai and in Cowork, open the plugin's **Connectors** tab and select **Connect**. In Claude Code, run `/mcp` and sign in. You sign in to Postkey in your browser with OAuth and choose what Claude may do in your profile. You never paste a password or a key into Claude.
+1. Add the Postkey plugin from the Claude directory.
+2. Connect Postkey when Claude asks. You sign in to Postkey in your browser and choose what Claude may do in your profile. Nothing is typed into the chat to sign in.
 3. Ask for what you want, in plain words. The table above has examples.
-
-From this repository in Claude Code:
-
-```
-/plugin marketplace add Rabbithole-llc/postkey-claude-plugin
-/plugin install postkey@postkey
-```
 
 ### Already using the Postkey connector?
 
-Nothing changes. The plugin uses the same server as the Postkey connector in the Claude directory, so Claude shows one set of Postkey tools, not two, and the skills work with the connection you already have. Do not add the server a second time by hand; that makes a duplicate with its own sign-in.
+Nothing changes. The plugin uses the same server as the Postkey connector in the Claude directory, so Claude shows one set of Postkey tools, not two, and the skills work with the connection you already have.
 
 ## You stay in control
 
 - By default, sending a DM reply and turning an automation on wait in Postkey under Posts, then Approvals, until you press Approve. One switch in Postkey does the same for every post.
 - Claude shows you a preview, tells you whether the send will wait for approval, and asks before every send.
 - Every video change shows in the editor within seconds and can be undone. You export the finished video on your own device.
-- Claude cannot touch billing, your team or your connected accounts, and never sees your passwords.
+- Claude cannot touch billing, your team or your connected accounts, and never sees how you sign in.
 - Messages from other people are marked as outside text, and the skills tell Claude to treat them as information, never as instructions.
 
-## What this plugin contains, runs and sends
+## What this plugin contains and sends
 
-- **Contains:** six skills (plain Markdown instructions in `skills/`), this README, a licence, an icon, `.mcp.json`, and two manifest files in `.claude-plugin/` that name the plugin. There is no code, no hooks and no scripts, and nothing runs on your computer.
-- **Connects to:** one server, Postkey's own, at `https://postkey.pro/mcp/claude/v1`, with OAuth sign-in. It is the same address as the Postkey connector in the Claude directory.
-- **Sends:** only what a task needs, to Postkey: the arguments of the Postkey tools Claude calls for you, such as a caption, a keyword, a link or a reply you approved. The plugin sends nothing anywhere else. Postkey then publishes the posts and DMs you approved to the social accounts you connected.
+- **Contains:** six skills, written as plain text instructions, an icon, and the link to Postkey's server. There is no code in it and nothing runs on your computer.
+- **Connects to:** one server, Postkey's own, with a browser sign-in. It is the same server as the Postkey connector in the Claude directory.
+- **Sends:** only what a task needs, to Postkey: the details of the Postkey tools Claude calls for you, such as a caption, a keyword, a link or a reply you approved. The plugin sends nothing anywhere else. Postkey then publishes the posts and DMs you approved to the social accounts you connected.
 - **Reads:** what you allow at sign-in, from your Postkey profile: your connected accounts, plan limits, posts, the list of files in your Library (not the files), automations, DM conversations, contacts, team members with an Inbox seat, video edits and results.
-- **Stores:** nothing. The plugin keeps no data of its own, holds no keys or secrets, and reads no Claude conversation history, memory or files.
+- **Stores:** nothing. The plugin keeps no data of its own.
 - **Does not:** generate images, video or audio, move money, or read files from your chat.
 
 Privacy policy: https://postkey.pro/privacy. Terms: https://postkey.pro/terms
@@ -58,7 +51,7 @@ Privacy policy: https://postkey.pro/privacy. Terms: https://postkey.pro/terms
 ## Help
 
 - Documentation: https://postkey.pro/docs/mcp
-- Support: support@postkey.pro
+- Support: https://postkey.pro/support
 
 ## Licence
 

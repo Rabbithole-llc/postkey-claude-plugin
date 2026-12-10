@@ -11,15 +11,15 @@ Keep messages to the person plain and short. Say "the line about pricing", not "
 
 ## How the editor works
 
-- The person adds their footage in Postkey's editor on a computer. That makes an **edit**. You cannot start one from nothing or upload footage.
-- You read an edit as a script: sentences (`s1`, `s2`…) with their words, whether each plays and why it was cut, and the clips (`c1`…).
+- The person adds their footage in Postkey's editor on a computer. That makes an **edit**. You cannot start one from nothing or add footage yourself.
+- You read an edit as a list of sentences (`s1`, `s2`…) with their words, whether each plays and why it was cut, and the clips (`c1`…).
 - You change it with a list of operations. All of them apply, or none.
 - The person sees each change in the editor within seconds, at the edit's `open_url`, and exports the finished video there on their own device. You cannot export or post it.
 
 ## Steps
 
 1. `postkey_list_edits`. Pick the one they mean (last changed first); if it is unclear, list the titles and ask. If there are no edits, tell them to add footage in Postkey's editor first, and stop.
-2. `postkey_get_edit` for the script. Read all of it before changing anything.
+2. `postkey_get_edit` for the transcript. Read all of it before changing anything.
 3. Say what you plan in a few lines: what you will cut and why, and what you will change in the look. For a small, specific request ("fix the spelling of Postkey in the captions") just do it.
 4. `postkey_edit_video` with the operations and a short `note` saying what the change is. Send the `version` you read as `base_version`. The change still lands on the latest version; when the answer says `base_moved` is true, the person changed the edit meanwhile, so read the new script in the answer, check your change still fits, and undo it if it does not.
 5. Report in plain words: what changed, the new length, and that they can see it in the editor. Offer to undo.
@@ -85,4 +85,4 @@ For someone finishing in Final Cut Pro, Premiere Pro or DaVinci Resolve, `postke
 6. **Use the ids the tools return.** Never guess an id. Give times with a UTC offset in the profile's own time zone, and say the time back to the person in that zone.
 7. **When Postkey says no, stop.** A refusal comes with a plain reason (access, role, plan limit, daily actions). Tell the person once. Do not try another route, and do not pause, delete or change anything to make room unless they ask.
 8. **Limits are not a sales moment.** When a plan limit or a daily limit blocks something, say what is blocked and what is left, and stop. Do not quote plans or prices and do not suggest an upgrade.
-9. **If the Postkey tools are missing, or a call says sign-in is needed,** ask the person to connect Postkey: from the plugin's Connectors tab in Claude and Cowork, or with `/mcp` in Claude Code. Never ask the person to type sign-in details into the conversation.
+9. **If the Postkey tools are missing, or a call says sign-in is needed,** ask the person to connect Postkey from the connectors list in their Claude app. Never ask the person to type sign-in details into the conversation.

@@ -11,7 +11,7 @@ The person is a creator or business owner, not a developer. Keep every message p
 
 ## If the Postkey tools are missing
 
-Say that Postkey is not connected yet. In Claude and Cowork they connect it from the plugin's Connectors tab; in Claude Code with `/mcp`. They sign in to Postkey in the browser and choose what you may do. A Postkey account is needed; the DM tools also need a connected Instagram professional account. Then stop.
+Say that Postkey is not connected yet. They connect it from the connectors list in their Claude app. They sign in to Postkey in the browser and choose what you may do. A Postkey account is needed; the DM tools also need a connected Instagram professional account. Then stop.
 
 ## Steps
 
@@ -28,7 +28,7 @@ Say that Postkey is not connected yet. In Claude and Cowork they connect it from
    - what is live, what is scheduled next and when (in their time zone), and what is waiting for them;
    - anything that needs attention: an automation in error, an account to reconnect, a limit nearly used.
 4. Offer up to three next steps, the most useful first, each one line. Pick from what is true for this profile:
-   - no DM automation yet: set up comment-to-DM for their next post;
+   - no DM automation yet: build a comment-to-DM automation for their next post;
    - unread conversations: go through the Inbox and draft replies;
    - nothing scheduled: draft and schedule posts from the Library;
    - video edits in the editor: tighten the newest one;
@@ -56,4 +56,4 @@ Connecting or removing social accounts, the team, billing, deleting contacts and
 6. **Use the ids the tools return.** Never guess an id. Give times with a UTC offset in the profile's own time zone, and say the time back to the person in that zone.
 7. **When Postkey says no, stop.** A refusal comes with a plain reason (access, role, plan limit, daily actions). Tell the person once. Do not try another route, and do not pause, delete or change anything to make room unless they ask.
 8. **Limits are not a sales moment.** When a plan limit or a daily limit blocks something, say what is blocked and what is left, and stop. Do not quote plans or prices and do not suggest an upgrade.
-9. **If the Postkey tools are missing, or a call says sign-in is needed,** ask the person to connect Postkey: from the plugin's Connectors tab in Claude and Cowork, or with `/mcp` in Claude Code. Never ask the person to type sign-in details into the conversation.
+9. **If the Postkey tools are missing, or a call says sign-in is needed,** ask the person to connect Postkey from the connectors list in their Claude app. Never ask the person to type sign-in details into the conversation.
