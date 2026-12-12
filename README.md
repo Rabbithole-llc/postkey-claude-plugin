@@ -50,7 +50,9 @@ Privacy policy: https://postkey.pro/privacy. Terms: https://postkey.pro/terms
 
 ## Help
 
-- Documentation: https://postkey.pro/docs/mcp
+- Claude guide: https://postkey.pro/ai-agents/claude
+- MCP documentation: https://postkey.pro/docs/mcp
+- Instagram messaging rules: https://postkey.pro/guides/instagram-messaging-rules
 - Support: https://postkey.pro/support
 
 ## Licence
