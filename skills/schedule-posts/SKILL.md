@@ -21,9 +21,11 @@ Keep messages to the person plain and short. No tool names or ids in what you wr
    - `social_account_ids` and `library_item_ids` from the tools.
    - `title`: a short internal name the team sees; it is never published.
    - `keyword` and `link_url` when the post asks people to comment a word for a DM. The DM itself is sent by a live automation with the same keyword; check for one with `postkey_list_automations` (`search`) and under `keyword_automations` in `postkey_get_automation_stats` (with `limit` 50), and only if neither has it live, say so and offer to build that automation before this post goes out.
+   - `cover_library_item_id`: a Library image as the cover of a video post (Instagram reel cover, YouTube thumbnail), when they have one.
    - `youtube_title` and `visibility` for YouTube; `instagram_trial_reel` only when the person asks for a trial reel.
 6. For each post, call `postkey_preview_action` for `postkey_schedule_post` with `when` set to at (and `at` as ISO 8601 with the profile's UTC offset), queue (the next free slot of their posting schedule) or now. Check `understood_as` is the time you meant and read any `issues`: fix them or tell the person. Use queue only when the profile has posting times; without them it is refused, and a person sets them in Postkey, so offer set times instead.
-7. After a clear yes to the plan, call `postkey_schedule_post` for each with its `preview_id`.
+   For several posts, preview the whole list once with `postkey_schedule_posts` (up to 20 posts) instead of one by one.
+7. After a clear yes to the plan, call `postkey_schedule_post` with its `preview_id`, or `postkey_schedule_posts` once with the same list and its `preview_id`. If some were not done, send only `retry_post_ids` again.
    - `waiting_for_approval`: the post is held in Postkey under Posts, then Approvals. Say so.
    - a refusal that is about one post (a caption too long for a platform, an account to reconnect) does not stop the others; report it with its reason. A plan limit or daily limit refusal does: stop there and report what is left.
 8. End with what is scheduled and when, what is waiting for approval, and anything that failed.
@@ -45,7 +47,7 @@ Keep messages to the person plain and short. No tool names or ids in what you wr
 ## Changing what is planned
 
 - See the schedule: `postkey_list_posts` with status scheduled, and `postkey_list_waiting_for_approval` for posts held for approval.
-- Move or edit a scheduled post: `postkey_unschedule_post` (it becomes a draft), `postkey_update_post`, then preview and schedule again.
+- Move or edit a scheduled post: `postkey_unschedule_post` (it becomes a draft), `postkey_update_post`, then preview and schedule again. For several posts, `postkey_unschedule_posts` takes them off in one call.
 - Remove a draft for good: `postkey_delete_post`, only when they ask for that post to be deleted. A scheduled post must be unscheduled first, and a post that went out cannot be deleted here.
 - What happened to a post: `postkey_get_post` gives each account's outcome, the live link or the platform's error.
 
@@ -57,7 +59,7 @@ Keep messages to the person plain and short. No tool names or ids in what you wr
 
 ## Rules for every Postkey task
 
-1. **Know the profile first.** If `postkey_get_started` has not been called in this conversation, call it. It gives the profile's time zone and local dates, the connected social accounts with their ids, the plan's limits, and whether sends wait for approval (`send_policy` for replies and automations, `publish_policy` for posts).
+1. **Know the profile first.** If `postkey_get_started` has not been called in this conversation, call it. It gives the profile's time zone and local dates, the connected social accounts with their ids, the plan's limits, and whether sends wait for approval (`send_policy` for replies and automations, `publish_policy` for posts). When it lists several profiles instead, use the one the person named; if they named none, ask which. Then give `profile` on every call, and say which profile you worked in.
 2. **Preview, then ask.** Before `postkey_schedule_post`, `postkey_send_reply` or `postkey_publish_automation`, call `postkey_preview_action` with the same arguments and show the person what it says. Send only after a clear yes to that exact thing.
 3. **Waiting is not sent.** When an answer says `waiting_for_approval`, the send is held in Postkey under Posts, then Approvals, until a person approves it there. Say it is waiting. Never say it was sent or is live, and never send it a second time. A held send lapses if nobody answers it; `postkey_list_waiting_for_approval` shows what became of each.
 4. **Never invent a link.** Use only links, prices, discount codes, handles, dates and results the person gave in this conversation or that are already in Postkey. If one is missing, ask.

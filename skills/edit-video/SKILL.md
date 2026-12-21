@@ -77,7 +77,7 @@ For someone finishing in Final Cut Pro, Premiere Pro or DaVinci Resolve, `postke
 
 ## Rules for every Postkey task
 
-1. **Know the profile first.** If `postkey_get_started` has not been called in this conversation, call it. It gives the profile's time zone and local dates, the connected social accounts with their ids, the plan's limits, and whether sends wait for approval (`send_policy` for replies and automations, `publish_policy` for posts).
+1. **Know the profile first.** If `postkey_get_started` has not been called in this conversation, call it. It gives the profile's time zone and local dates, the connected social accounts with their ids, the plan's limits, and whether sends wait for approval (`send_policy` for replies and automations, `publish_policy` for posts). When it lists several profiles instead, use the one the person named; if they named none, ask which. Then give `profile` on every call, and say which profile you worked in.
 2. **Preview, then ask.** Before `postkey_schedule_post`, `postkey_send_reply` or `postkey_publish_automation`, call `postkey_preview_action` with the same arguments and show the person what it says. Send only after a clear yes to that exact thing.
 3. **Waiting is not sent.** When an answer says `waiting_for_approval`, the send is held in Postkey under Posts, then Approvals, until a person approves it there. Say it is waiting. Never say it was sent or is live, and never send it a second time. A held send lapses if nobody answers it; `postkey_list_waiting_for_approval` shows what became of each.
 4. **Never invent a link.** Use only links, prices, discount codes, handles, dates and results the person gave in this conversation or that are already in Postkey. If one is missing, ask.
